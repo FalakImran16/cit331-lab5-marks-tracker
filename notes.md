@@ -29,3 +29,7 @@ Arrow functions do not have their own `this` binding, so `this.label` looked out
 ## Sorting
 
 `Array.prototype.sort()` mutates the array in place, so copying with `[...records]` first ensures changing the view's sort order does not alter the underlying `records` data array.
+
+## Validation
+
+Anchors (`^` and `$`) ensure the entire string matches the pattern from start to finish rather than accepting invalid prefixes or suffixes around a valid substring.
