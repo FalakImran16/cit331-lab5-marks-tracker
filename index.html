@@ -9,7 +9,6 @@
   <script src="js/calc.js" defer></script>
   <script src="js/validate.js" defer></script>
   <script src="js/app.js" defer></script>
-
 </head>
 <body>
   <header class="site-header">
@@ -40,9 +39,7 @@
       </div>
     </section>
  
-    <!-- TASK 5: the "Add a record" form section goes here -->
- 
-        <section class="panel" aria-labelledby="form-title">
+    <section class="panel" aria-labelledby="form-title">
       <h2 id="form-title">Add a record</h2>
       <form id="record-form" novalidate>
         <div class="field">
@@ -83,7 +80,38 @@
       </form>
       <p id="form-message" role="status"></p>
     </section>
-
+ 
+    <section class="panel" aria-labelledby="records-title">
+      <h2 id="records-title">Records</h2>
+      <div class="controls">
+        <div class="control">
+          <label for="filter-course">Course</label>
+          <select id="filter-course"><option value="all">All courses</option></select>
+        </div>
+        <div class="control">
+          <label for="sort-by">Sort by</label>
+          <select id="sort-by">
+            <option value="newest">Newest first</option>
+            <option value="highest">Highest percentage</option>
+            <option value="lowest">Lowest percentage</option>
+            <option value="course">Course A to Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Assessment records</caption>
+          <thead>
+            <tr>
+              <th>Course</th><th>Type</th><th>Marks</th><th>Percent</th>
+              <th>Grade</th><th>Date</th><th><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" hidden>No records to show.</p>
+    </section>
  
     <!-- TASK 6: the "Backup and restore" section goes here -->
   </main>
