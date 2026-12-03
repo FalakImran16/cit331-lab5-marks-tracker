@@ -33,3 +33,14 @@ Arrow functions do not have their own `this` binding, so `this.label` looked out
 ## Validation
 
 Anchors (`^` and `$`) ensure the entire string matches the pattern from start to finish rather than accepting invalid prefixes or suffixes around a valid substring.
+
+## Storage and security
+
+1. **Why did the hostile record not appear?**
+   `loadRecords()` validates every item using `isValidRecord()`, which rejected the malicious `<img ...>` course code because it failed the course regex (`^[A-Z]{3}\d{3}$`) and filtered it out before rendering.
+
+2. **Which two defences protected you: validating on load, and textContent?**
+   Validating on load stripped out the malformed/hostile object from `localStorage` before it reached the DOM, and using `textContent` instead of `innerHTML` escapes any special HTML characters as plain text so they cannot execute as scripts (preventing XSS).
+
+3. **Why is validating on the client alone never enough?**
+   A user can easily bypass client-side JavaScript by editing `localStorage`, modifying the DOM in DevTools, or sending raw requests directly to a server, so a real backend server must always validate data independently.
