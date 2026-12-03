@@ -4,8 +4,9 @@ const emptyMessage = document.querySelector("#empty-message");
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
  
-let records = [...sampleData];          // a copy, so sampleData never changes
+let records = loadRecords() ?? [...sampleData];   // saved data, or a copy of the sample
 const view = { course: "all", sort: "newest" };
+
 // ---------- Filtering and sorting ----------
 const sorters = {
   newest:  (a, b) => b.date.localeCompare(a.date),
@@ -20,6 +21,7 @@ function visibleRecords() {
     : records.filter(r => r.course === view.course);
   return list.sort(sorters[view.sort]);
 }
+
 // ---------- Drawing the page from the data ----------
 function makeCell(text) {
   const td = document.createElement("td");
@@ -90,6 +92,7 @@ function render() {
   emptyMessage.hidden = list.length > 0;
   renderStats(list);
 }
+
 // ---------- Controls ----------
 courseSelect.addEventListener("change", () => {
   view.course = courseSelect.value;
@@ -102,7 +105,7 @@ sortSelect.addEventListener("change", () => {
 });
  
 // ===== TASK 5: form code goes below this line =====
- // ---------- The form ----------
+// ---------- The form ----------
 const form = document.querySelector("#record-form");
 const formMessage = document.querySelector("#form-message");
 const fields = ["course", "type", "obtained", "total", "date"];
@@ -147,13 +150,12 @@ form.addEventListener("submit", (event) => {
     date: data.date,
   });
  
+  saveRecords(records);
   form.reset();
   formMessage.textContent = "Record added.";
   render();
 });
 
- 
 // ===== TASK 6: storage and data tools go below this line =====
- 
  
 render();
