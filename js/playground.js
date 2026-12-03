@@ -1,5 +1,4 @@
 // playground.js: practice functions and objects.
-// show() prints a result on the page and in the Console.
 const out = document.querySelector("#out");
  
 function show(label, value) {
