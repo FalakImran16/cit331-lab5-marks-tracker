@@ -25,3 +25,7 @@ Arrow functions do not have their own `this` binding, so `this.label` looked out
 `SyntaxError`.
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 `JSON.stringify()` converts JavaScript objects or arrays into a JSON text string before saving to `localStorage`, and `JSON.parse()` converts that string back into usable JavaScript objects when loading.
+
+## Sorting
+
+`Array.prototype.sort()` mutates the array in place, so copying with `[...records]` first ensures changing the view's sort order does not alter the underlying `records` data array.
