@@ -44,3 +44,18 @@ Anchors (`^` and `$`) ensure the entire string matches the pattern from start to
 
 3. **Why is validating on the client alone never enough?**
    A user can easily bypass client-side JavaScript by editing `localStorage`, modifying the DOM in DevTools, or sending raw requests directly to a server, so a real backend server must always validate data independently.
+
+   ## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | `double(4)` returned `undefined` | Curly braces without `return` in arrow function | Removed braces: `(n) => n * 2` |
+| 2 | Sorted as `[1,10,100,9]` | `sort()` without comparator sorts alphabetically as strings | Added `(a, b) => a - b` |
+| 3 | `isPass(50)` returned `false` | Used `>` instead of `>=` | Changed to `percentage >= 50` |
+| 4 | `total([1,2,3])` returned `null` (`NaN`) | Loop condition `i <= numbers.length` read `undefined` past end | Changed to `i < numbers.length` |
+| 5 | `average([])` threw TypeError | `reduce` on empty array without initial value crashes | Added `if (numbers.length === 0) return 0` and initial `0` |
+| 6 | `removeId` kept all items and mutated ids | Used assignment `=` instead of inequality `!==` | Changed to `item.id !== id` |
+| 7 | `cheapNames` returned `undefined` | `forEach` returns `undefined` instead of a new array | Replaced `forEach` with `map` |
+| 8 | Original object `r.obtained` mutated to 9 | Assigned object reference instead of cloning | Returned shallow copy `{ ...record, obtained: marks }` |
+| 9 | `parseOrEmpty` crashed with SyntaxError | Unhandled `JSON.parse` exception on invalid JSON | Wrapped `JSON.parse` in `try/catch` returning `[]` |
+| 10 | `isCourseCode("CIT3315")` returned `true` | Missing regex start/end anchors allowed extra digits | Added `^` and `$`: `/^[A-Z]{3}\d{3}$/` |
